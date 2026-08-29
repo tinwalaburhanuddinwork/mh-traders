@@ -1,0 +1,119 @@
+import { buildMetadata, getPageSeo } from "@/lib/seo";
+import { business, businessLocationLine } from "@/lib/business";
+import { productCategories } from "@/lib/products";
+import CTA from "@/components/CTA";
+
+const seo = getPageSeo("/about");
+
+export const metadata = buildMetadata(seo);
+
+export default function AboutPage() {
+  return (
+    <>
+      <section className="border-b border-line">
+        <div className="container-site py-16 md:py-20">
+          <span className="eyebrow">About {business.name}</span>
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
+            An established industrial trading firm serving Kolkata for over{" "}
+            {business.experienceLabel}
+          </h1>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <div>
+            <h2 className="font-serif text-2xl tracking-tight text-ink sm:text-3xl">
+              Shopfront, not showroom
+            </h2>
+          </div>
+          <div className="space-y-5 leading-relaxed text-ink-soft">
+            <p>
+              {business.name} is a trading business based in{" "}
+              {businessLocationLine()}. Since {business.foundingYear}, we have
+              been buying and supplying industrial products — chiefly bearings,
+              conveyor belts, power transmission items and related components —
+              to businesses that need them.
+            </p>
+            <p>
+              Because we are traders rather than manufacturers, our value is in
+              knowing products and knowing how to source them. When a customer
+              tells us what they need — a bearing size, a belt specification,
+              a component for a machine — we find the right product and get it
+              to them.
+            </p>
+            <p>
+              Our customers are engineering firms, manufacturing units,
+              workshops and maintenance teams across Kolkata and beyond. They
+              come back because they get a straight answer and dependable
+              supply, year after year.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-t border-line bg-surface">
+        <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <div>
+            <span className="eyebrow">What we trade in</span>
+            <h2 className="mt-3 font-serif text-3xl tracking-tight text-ink">
+              Our product lines
+            </h2>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2">
+            {productCategories.map((category) => (
+              <div key={category.slug} className="card p-6">
+                <h3 className="font-serif text-lg font-semibold text-ink">
+                  {category.name}
+                </h3>
+                <ul className="mt-3 space-y-1.5">
+                  {category.examples.map((example) => (
+                    <li
+                      key={example}
+                      className="flex items-center gap-2 text-sm text-ink-soft"
+                    >
+                      <span aria-hidden="true" className="text-brand-700">
+                        •
+                      </span>
+                      {example}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <div>
+            <h2 className="font-serif text-2xl tracking-tight text-ink sm:text-3xl">
+              The value we bring
+            </h2>
+          </div>
+          <div className="space-y-5 leading-relaxed text-ink-soft">
+            <p>
+              Three decades of trading has taught us two things that matter to
+              industrial buyers: the right product, and the right help finding
+              it. Industrial spares are not impulse purchases — they are
+              specified by size, rating and application. Getting that right
+              saves a business downtime and money.
+            </p>
+            <p>
+              We are not a large corporation, and we do not hide behind
+              automated ordering. If you send us your requirement, a person
+              who knows the products will come back to you with availability
+              and a price. That is how we have stayed in business since 1993.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <CTA
+        title="Send us your industrial requirement."
+        subtitle="Describe what you need — a bearing size, a belt, a component — and we will come back to you with availability and a quote."
+      />
+    </>
+  );
+}
