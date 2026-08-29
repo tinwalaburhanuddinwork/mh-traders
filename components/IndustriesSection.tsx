@@ -25,11 +25,6 @@ export default function IndustriesSection() {
               className="flex items-center justify-between bg-surface px-6 py-5"
             >
               <span className="font-medium text-ink">{industry.name}</span>
-              {industry.example && (
-                <span className="rounded-full border border-line px-2.5 py-0.5 text-[0.7rem] font-medium uppercase tracking-wide text-ink-faint">
-                  Example
-                </span>
-              )}
             </li>
           ))}
         </ul>

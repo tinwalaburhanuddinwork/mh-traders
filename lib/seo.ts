@@ -91,8 +91,41 @@ export const rootMetadata: Metadata = {
 
 /* Structured data ---------------------------------------------------- */
 
-function dayOfWeekMapping(day: string): string {
-  return day.trim();
+const DAY_ORDER = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+] as const;
+
+/** Expand a display range such as "Monday – Saturday" into a day list. */
+function expandDayRange(days: string): string[] {
+  const trimmed = days.trim();
+  if (!trimmed.includes("–")) return [trimmed];
+  const [from, to] = trimmed.split("–").map((d) => d.trim());
+  const start = DAY_ORDER.indexOf(from as (typeof DAY_ORDER)[number]);
+  const end = DAY_ORDER.indexOf(to as (typeof DAY_ORDER)[number]);
+  if (start === -1 || end === -1) return [trimmed];
+  const slice =
+    start <= end
+      ? DAY_ORDER.slice(start, end + 1)
+      : [...DAY_ORDER.slice(start), ...DAY_ORDER.slice(0, end + 1)];
+  return [...slice];
+}
+
+/** Convert display "9:00 PM" / "9:00 AM" into 24h "21:00". */
+function to24h(time: string): string {
+  const match = time.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+  if (!match) return time.replace(/[^0-9:]/g, "");
+  const [, h, m, meridiem] = match;
+  let hour = Number(h);
+  const minute = Number(m);
+  if (meridiem?.toUpperCase() === "PM" && hour < 12) hour += 12;
+  if (meridiem?.toUpperCase() === "AM" && hour === 12) hour = 0;
+  return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
 }
 
 export function localBusinessJsonLd() {
@@ -120,12 +153,10 @@ export function localBusinessJsonLd() {
   const hours = business.openingHours
     .filter((slot) => slot.hours !== "Closed")
     .map((slot) => {
-      const [opens, closes] = slot.hours
-        .split(" – ")
-        .map((time) => time.replace(/[^0-9:]/g, ""));
+      const [opens, closes] = slot.hours.split(" – ").map(to24h);
       return {
         "@type": "OpeningHoursSpecification" as const,
-        dayOfWeek: slot.days.split(" – ").map(dayOfWeekMapping),
+        dayOfWeek: expandDayRange(slot.days),
         opens,
         closes,
       };

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { buildMetadata, getPageSeo } from "@/lib/seo";
 import { business } from "@/lib/business";
 import { productCategories } from "@/lib/products";
@@ -11,6 +12,7 @@ import {
   hasEmail,
 } from "@/lib/business";
 import CTA from "@/components/CTA";
+import Brands from "@/components/Brands";
 import { PhoneIcon, WhatsAppIcon, MailIcon } from "@/components/icons";
 
 const seo = getPageSeo("/products");
@@ -81,16 +83,31 @@ export default function ProductsPage() {
               <article
                 key={category.slug}
                 id={category.slug}
-                className="card scroll-mt-24 p-7 md:p-10"
+                className="card scroll-mt-24 overflow-hidden"
               >
-                <div className="flex flex-col gap-6 md:flex-row md:items-start md:gap-8">
-                  <div className="shrink-0">
-                    <CategoryIcon slug={category.slug} />
+                <div className="flex flex-col gap-0 md:flex-row md:items-stretch">
+                  <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden md:aspect-auto md:w-80">
+                    <Image
+                      src={category.image}
+                      alt={category.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 320px"
+                      className="object-cover"
+                    />
+                    <span
+                      className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ink/5"
+                      aria-hidden="true"
+                    />
                   </div>
-                  <div className="flex-1">
-                    <h2 className="font-serif text-2xl tracking-tight text-ink sm:text-3xl">
-                      {category.name}
-                    </h2>
+                  <div className="flex-1 p-7 md:p-10">
+                    <div className="flex items-center gap-3">
+                      <span className="shrink-0 text-brand-700">
+                        <CategoryIcon slug={category.slug} />
+                      </span>
+                      <h2 className="font-serif text-2xl tracking-tight text-ink sm:text-3xl">
+                        {category.name}
+                      </h2>
+                    </div>
                     <p className="mt-3 leading-relaxed text-ink-soft">
                       {category.description}
                     </p>
@@ -170,6 +187,8 @@ export default function ProductsPage() {
           </aside>
         </div>
       </section>
+
+      <Brands />
 
       <CTA />
     </>

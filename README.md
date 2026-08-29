@@ -49,15 +49,18 @@ Never commit real keys/secrets. `.env.local` is git-ignored.
 All NAP (name / address / phone), contact channels, hours, map URL and
 coordinates live in **`lib/business.ts`**.
 
-- Phone, WhatsApp and email are wrapped in `verified` flags.
-- **Until a value is verified, the site deliberately does NOT publish it** in
-  the JSON-LD structured data, and shows a clearly-marked placeholder in the
-  UI instead of invented details.
-- Fill in real values and flip `verified: true` (and set
-  `address.streetVerified: true` once the street/postal code are confirmed)
-  to publish them site-wide, including schema.
+Current verified values (already marked `verified: true`, so they publish
+site-wide and into JSON-LD):
 
-Never duplicate these values anywhere else — every page reads from this file.
+- **Address:** 34, Strand Road, 2nd Floor, Room No. 3, Gupta Mansion,
+  Kolkata 700001 (street/postal verified)
+- **Phone / WhatsApp:** +91 70036 94023
+- **Email:** info@mhtraders.in
+- **Hours:** Monday – Saturday, 9:00 am – 9:00 pm (Sunday closed)
+
+To change any value, edit only this file — every page reads from it. While any
+value stays `verified: false` the site deliberately does NOT publish it in
+JSON-LD and shows no fake link for it.
 
 ### 2. Product categories
 
@@ -67,10 +70,20 @@ footer and can later power real `/products/:slug` pages without UI changes.
 
 ### 3. Industries
 
-**`lib/industries.ts`** lists example applications served. All entries are
-flagged `example: true` by default — replace with confirmed industries.
+**`lib/industries.ts`** lists the industries/applications served. Currently
+set to the confirmed list: **crushers, brick plants, rice mills**. Add/
+remove entries as the business expands.
 
-### 4. SEO metadata
+### 4. Brands
+
+**`lib/brands.ts`** holds the representative bearing and belting brands the
+business supplies (with origin + a one-line note each). Rendered as a trusted
+logo strip by **`components/Brands.tsx`** on the homepage and `/products`.
+8 brands show free-licensed logo marks (see `public/images/CREDITS.md`); the
+rest render as text badges. Logos are shown for identification only — text
+badges are used where no freely-licensed logo is available.
+
+### 5. SEO metadata
 
 **`lib/seo.ts`** holds per-page titles, descriptions and the JSON-LD builders.
 - Add/update a page here and the `<title>`, meta description, canonical, OG,
@@ -93,7 +106,30 @@ The site ships with a tasteful inline wordmark and branded SVG placeholder
 icons — use `next/image` for real photos and add descriptive `alt` text.
 A generated `/opengraph-image` (1200×630) is served from `app/opengraph-image.tsx`.
 
-### 6. Contact links / CTAs
+### 6. Images / assets
+
+Put new real photos under:
+
+```text
+public/images/
+  logo/
+  company/
+  products/
+  factory/
+  location/
+```
+
+The site ships with a tasteful inline wordmark and branded SVG placeholder
+icons — use `next/image` for real photos and add descriptive `alt` text.
+A generated `/opengraph-image` (1200×630) is served from `app/opengraph-image.tsx`.
+
+Current product/hero photos in `public/images/products/` are free-licensed
+**stock placeholders** (CC BY / CC BY-SA / public domain) pulled from
+Wikimedia Commons — see **`public/images/CREDITS.md`** for the required
+attribution, which is also shown in the site footer. Replace them with
+genuine photos before heavy marketing use.
+
+### 7. Contact links / CTAs
 
 Update text and destinations in the relevant components in `components/`
 (`Hero`, `CTA`, `ContactSection`, `Footer`, `MobileActionBar`), or better —
@@ -114,15 +150,17 @@ app/
 components/
   Header, Footer, Logo, MobileActionBar
   Hero, TrustSection, AboutSection, ProductCategories
-  WhyMH, IndustriesSection, ContactSection, ContactInfo, GoogleMap
+  WhyMH, IndustriesSection, Brands, ContactSection, ContactInfo, GoogleMap
   EnquiryForm, CTA, AnalyticsScript, icons
 lib/
-  business.ts         # ALL business data
-  products.ts         # product categories (structured data)
-  industries.ts       # example applications
+  business.ts         # ALL business data (verified NAP, contact, hours, map)
+  products.ts         # product categories (structured data + images)
+  brands.ts           # bearing & belting brands
+  industries.ts       # crushers / brick plants / rice mills
   seo.ts              # per-page metadata + JSON-LD
   site.ts             # navigation + footer links
 public/images/...
+public/images/CREDITS.md  # license/attribution for stock photos
 ```
 
 ## SEO

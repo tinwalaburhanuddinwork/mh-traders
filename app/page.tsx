@@ -5,6 +5,7 @@ import AboutSection from "@/components/AboutSection";
 import ProductCategories from "@/components/ProductCategories";
 import WhyMH from "@/components/WhyMH";
 import IndustriesSection from "@/components/IndustriesSection";
+import Brands from "@/components/Brands";
 import ContactSection from "@/components/ContactSection";
 import CTA from "@/components/CTA";
 
@@ -23,6 +24,7 @@ export default function HomePage() {
       <ProductCategories />
       <WhyMH />
       <IndustriesSection />
+      <Brands />
       <ContactSection />
       <CTA />
       <script

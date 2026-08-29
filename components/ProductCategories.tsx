@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { productCategories } from "@/lib/products";
 import { defaultEnquiryMessage, whatsappHref } from "@/lib/business";
 
@@ -86,51 +87,70 @@ export default function ProductCategories({ heading = true }: { heading?: boolea
           {productCategories.map((category) => (
             <article
               key={category.slug}
-              className="card group flex flex-col p-7"
+              className="card group flex flex-col overflow-hidden"
             >
-              <div className="text-brand-700">{categoryIcons[category.slug]}</div>
-              <h3 className="mt-5 font-serif text-xl tracking-tight text-ink">
-                {category.name}
-              </h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">
-                {category.summary}
-              </p>
-              {category.examples.length > 0 && (
-                <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1">
-                  {category.examples.map((example) => (
-                    <li
-                      key={example}
-                      className="text-xs font-medium uppercase tracking-wide text-ink-faint"
-                    >
-                      {example}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <div className="mt-6 flex flex-col gap-2">
-                <Link
-                  href={`/products#${category.slug}`}
-                  className="text-link inline-flex items-center gap-1.5 text-sm"
-                >
-                  View details
-                  <span aria-hidden="true">→</span>
-                </Link>
-                {whatsappHref(defaultEnquiryMessage(category.name)) ? (
-                  <a
-                    href={
-                      whatsappHref(defaultEnquiryMessage(category.name)) as string
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-secondary btn-sm"
-                  >
-                    Enquire Now
-                  </a>
-                ) : (
-                  <Link href="/contact" className="btn btn-primary btn-sm">
-                    Enquire Now
-                  </Link>
+              <Link
+                href={`/products#${category.slug}`}
+                className="relative block aspect-[4/3] overflow-hidden"
+                aria-hidden="true"
+                tabIndex={-1}
+              >
+                <Image
+                  src={category.image}
+                  alt={category.imageAlt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+                <span className="absolute inset-0 ring-1 ring-inset ring-ink/5" aria-hidden="true" />
+              </Link>
+              <div className="flex flex-1 flex-col p-7">
+                <div className="flex items-center gap-3">
+                  <span className="text-brand-700">{categoryIcons[category.slug]}</span>
+                  <h3 className="font-serif text-xl tracking-tight text-ink">
+                    {category.name}
+                  </h3>
+                </div>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">
+                  {category.summary}
+                </p>
+                {category.examples.length > 0 && (
+                  <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1">
+                    {category.examples.map((example) => (
+                      <li
+                        key={example}
+                        className="text-xs font-medium uppercase tracking-wide text-ink-faint"
+                      >
+                        {example}
+                      </li>
+                    ))}
+                  </ul>
                 )}
+                <div className="mt-6 flex flex-col gap-2">
+                  <Link
+                    href={`/products#${category.slug}`}
+                    className="text-link inline-flex items-center gap-1.5 text-sm"
+                  >
+                    View details
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                  {whatsappHref(defaultEnquiryMessage(category.name)) ? (
+                    <a
+                      href={
+                        whatsappHref(defaultEnquiryMessage(category.name)) as string
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary btn-sm"
+                    >
+                      Enquire Now
+                    </a>
+                  ) : (
+                    <Link href="/contact" className="btn btn-primary btn-sm">
+                      Enquire Now
+                    </Link>
+                  )}
+                </div>
               </div>
             </article>
           ))}

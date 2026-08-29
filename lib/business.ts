@@ -32,56 +32,53 @@ export const business = {
 
   // Short description used in metadata, schema and the footer.
   description:
-    "MH Traders is a Kolkata-based industrial trading firm supplying bearings, conveyor belts and related power transmission products to business customers since 1993.",
+    "MH Traders is a Kolkata-based industrial trading firm supplying ball bearings, industrial bearings, conveyor belts and related power transmission products to business customers since 1993.",
 
   address: {
-    // TODO: Replace with verified street address.
-    street: "Add street address in lib/business.ts",
-    // Set to `true` once the street address and postal code are verified.
-    streetVerified: false,
+    street: "34, Strand Road, 2nd Floor, Room No. 3, Gupta Mansion",
+    streetVerified: true,
     city: "Kolkata",
     state: "West Bengal",
-    postalCode: "700000", // TODO: Replace with verified postal code.
+    postalCode: "700001",
     country: "India",
     countryCode: "IN",
   },
 
-  // TODO: Replace with verified contact details and set verified: true.
   contact: {
     phone: {
-      // Display format (WhatsApp-style international) and dial format.
-      display: "+91 98300 00000",
-      tel: "+919830000000",
-      verified: false,
+      display: "+91 70036 94023",
+      tel: "+917003694023",
+      verified: true,
     } satisfies PhoneField,
     whatsapp: {
       // Digits only, with country code, used for wa.me links.
-      number: "919830000000",
-      display: "+91 98300 00000",
-      verified: false,
+      number: "917003694023",
+      display: "+91 70036 94023",
+      verified: true,
     } satisfies WhatsAppField,
     email: {
-      value: "enquiries@mhtraders.in", // TODO: Replace with verified email.
-      verified: false,
+      value: "info@mhtraders.in",
+      verified: true,
     } satisfies ContactField,
   },
 
   /**
-   * Google Maps — leave empty until the exact location is known.
-   * Do NOT invent coordinates.
+   * Google Maps — embed via a place query (works without an API key) and a
+   * directions deep-link. The map pin itself resolves from the address text.
    */
   map: {
-    // TODO: Replace with verified embed URL (Google Maps → Share → Embed a map).
-    embedUrl: "",
-    // TODO: Replace with verified "View on Google Maps" link.
-    directionsUrl: "",
-    // TODO: Verify latitude / longitude before publishing schema data.
-    latitude: null as number | null,
-    longitude: null as number | null,
+    embedUrl:
+      "https://www.google.com/maps?q=34+Strand+Road%2C+Gupta+Mansion%2C+Kolkata+700001%2C+India&output=embed",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=34+Strand+Road%2C+Gupta+Mansion%2C+Kolkata+700001%2C+India",
+    // Approximate Strand Road coordinates — confirm exact building coords if
+    // precise schema pins matter.
+    latitude: 22.5846,
+    longitude: 88.3519,
   },
 
   openingHours: [
-    { days: "Monday – Saturday", hours: "9:00 AM – 7:00 PM" },
+    { days: "Monday – Saturday", hours: "9:00 AM – 9:00 PM" },
     { days: "Sunday", hours: "Closed" },
   ],
 

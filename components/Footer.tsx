@@ -96,13 +96,21 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-line">
-        <div className="container-site flex flex-col gap-2 py-6 pb-24 text-[0.8125rem] text-ink-faint sm:flex-row sm:items-center sm:justify-between lg:pb-6">
+        <div className="container-site flex flex-col gap-4 py-6 pb-24 text-[0.8125rem] text-ink-faint sm:flex-row sm:items-center sm:justify-between lg:pb-6">
           <p>
             © {year} {business.name}. All rights reserved.
           </p>
-          <p>
-            {business.name}, {businessLocationLine()}
-          </p>
+          <div className="max-w-md leading-relaxed sm:text-right">
+            <p>
+              Product photos: R. Henrik Nilsson, Dirk Berden, Three-quarter-ten
+              &amp; Yuexin_indonesia (CC BY / CC BY-SA), Russell Lee (public
+              domain).
+            </p>
+            <p className="mt-1">
+              Brand logos shown for identification; their trademarks belong to
+              their respective owners.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

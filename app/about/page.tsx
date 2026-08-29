@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { buildMetadata, getPageSeo } from "@/lib/seo";
 import { business, businessLocationLine } from "@/lib/business";
 import { productCategories } from "@/lib/products";
@@ -26,6 +27,19 @@ export default function AboutPage() {
             <h2 className="font-serif text-2xl tracking-tight text-ink sm:text-3xl">
               Shopfront, not showroom
             </h2>
+            <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-lg border border-line bg-surface">
+              <Image
+                src="/images/products/bearings.jpg"
+                alt="Deep groove ball bearing with metal shields"
+                fill
+                sizes="(min-width: 1024px) 30vw, 100vw"
+                className="object-cover"
+              />
+              <span
+                className="pointer-events-none absolute inset-0 rounded-lg ring-1 ring-inset ring-ink/5"
+                aria-hidden="true"
+              />
+            </div>
           </div>
           <div className="space-y-5 leading-relaxed text-ink-soft">
             <p>

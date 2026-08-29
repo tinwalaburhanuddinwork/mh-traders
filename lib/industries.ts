@@ -1,20 +1,15 @@
 /**
- * Example applications the products MH Traders supplies are typically used
- * in. Marked clearly as examples so they can be edited freely.
- *
- * TODO: Replace or extend with confirmed industries served by MH Traders.
+ * Industries / applications served by MH Traders.
+ * Confirmed by the business; extend as needed.
  */
 
 export type IndustryItem = {
   name: string;
-  example: boolean;
+  confirmed: boolean;
 };
 
 export const industries: IndustryItem[] = [
-  { name: "Manufacturing", example: true },
-  { name: "Industrial machinery", example: true },
-  { name: "Material handling", example: true },
-  { name: "Engineering", example: true },
-  { name: "Maintenance & repair", example: true },
-  { name: "Workshops", example: true },
+  { name: "Crushers", confirmed: true },
+  { name: "Brick plants", confirmed: true },
+  { name: "Rice mills", confirmed: true },
 ];
