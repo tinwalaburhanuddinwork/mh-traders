@@ -90,14 +90,9 @@ export const productCategories: ProductCategory[] = [
       "Aggregate and quarry conveying",
       "Factory and mill lines",
     ],
-    image: "/images/products/rubber-conveyor-belt-roll.jpg",
-    imageAlt:
-      "Large roll of rubber conveyor belting secured in an industrial facility",
+    image: "/images/products/conveyor-belt-rolls-stock.jpg",
+    imageAlt: "Conveyor belt rolls secured in stock near plant machinery",
     gallery: [
-      {
-        src: "/images/products/conveyor-belt-rolls-stock.jpg",
-        alt: "Conveyor belt rolls secured in stock",
-      },
       {
         src: "/images/products/conveyor-belts-in-plant.jpg",
         alt: "Conveyor belt rolls in a manufacturing plant",

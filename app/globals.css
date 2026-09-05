@@ -76,13 +76,6 @@ body {
   }
 }
 
-/* Compact, centred variant used for bands such as the TrustSection —
-   visibly narrower than the page container so it reads as an inset band
-   with deliberate margins on either side. */
-.container-site--compact {
-  max-width: 64rem;
-}
-
 .section {
   padding-block: 4.5rem;
 }

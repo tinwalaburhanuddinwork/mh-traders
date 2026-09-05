@@ -25,7 +25,7 @@ export default function TrustSection() {
       className="border-y border-line bg-surface"
       aria-label="Company highlights"
     >
-      <div className="container-site container-site--compact grid grid-cols-1 gap-px overflow-hidden bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-6 grid grid-cols-1 gap-px overflow-hidden bg-line sm:mx-8 lg:mx-10 sm:grid-cols-2 lg:grid-cols-4">
         {highlights.map((item) => (
           <div
             key={item.value}
