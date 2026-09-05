@@ -29,8 +29,8 @@ export default function AboutPage() {
             </h2>
             <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-lg border border-line bg-surface">
               <Image
-                src="/images/products/bearings.jpg"
-                alt="Deep groove ball bearing with metal shields"
+                src="/images/products/skf-bearing-stock.jpg"
+                alt="Genuine SKF ball bearing boxes in stock at MH Traders"
                 fill
                 sizes="(min-width: 1024px) 30vw, 100vw"
                 className="object-cover"
@@ -95,6 +95,65 @@ export default function AboutPage() {
                 </ul>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-t border-line">
+        <div className="container-site">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+            <div>
+              <span className="eyebrow">Find us</span>
+              <h2 className="mt-3 font-serif text-3xl tracking-tight text-ink">
+                Our premises
+              </h2>
+              <p className="mt-4 max-w-md leading-relaxed text-ink-soft">
+                We trade from our premises on {business.address.street},{" "}
+                {business.address.city}. Call ahead before visiting so the
+                right person is available to help with your requirement.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <figure className="relative aspect-[4/5] overflow-hidden rounded-lg border border-line bg-surface">
+                <Image
+                  src="/images/about/mh-traders-shopfront-signboard-strand-road-kolkata.jpg"
+                  alt="M. H. Traders shopfront signboard on Strand Road, Kolkata"
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+                <span className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ink/5" aria-hidden="true" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-ink/70 px-3 py-2 text-xs text-canvas">
+                  Shopfront signboard, Strand Road
+                </figcaption>
+              </figure>
+              <figure className="relative aspect-[4/5] overflow-hidden rounded-lg border border-line bg-surface">
+                <Image
+                  src="/images/about/mh-traders-godown-warehouse-sign.jpg"
+                  alt="M. H. Traders godown and warehouse sign"
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+                <span className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ink/5" aria-hidden="true" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-ink/70 px-3 py-2 text-xs text-canvas">
+                  Godown &amp; warehouse
+                </figcaption>
+              </figure>
+              <figure className="relative aspect-[4/5] overflow-hidden rounded-lg border border-line bg-surface">
+                <Image
+                  src="/images/about/mh-traders-company-pamphlet.jpg"
+                  alt="M. H. Traders company pamphlet for bearings and industrial products"
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+                <span className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ink/5" aria-hidden="true" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-ink/70 px-3 py-2 text-xs text-canvas">
+                  Company pamphlet
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>

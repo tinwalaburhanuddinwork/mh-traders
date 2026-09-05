@@ -45,13 +45,32 @@ function TransmissionIcon() {
   );
 }
 
-function ComponentsIcon() {
+function SealsIcon() {
   return (
     <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <circle cx="24" cy="24" r="16" />
-      <path d="M24 8v32" />
-      <path d="M8 24h32" />
-      <circle cx="24" cy="24" r="6" />
+      <circle cx="24" cy="24" r="13" />
+      <circle cx="24" cy="24" r="6" strokeDasharray="3 4" />
+      <path d="M24 11v0M37 24h2M24 37v0M9 24h2" />
+    </svg>
+  );
+}
+
+function OringIcon() {
+  return (
+    <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <circle cx="24" cy="24" r="17" />
+      <circle cx="24" cy="24" r="11" />
+    </svg>
+  );
+}
+
+function ToolsIcon() {
+  return (
+    <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <circle cx="30" cy="18" r="8" />
+      <circle cx="30" cy="18" r="2.5" />
+      <path d="M6 32v4M6 32V22a3 3 0 0 1 3 0l6 4" />
+      <path d="M6 36l8 4M14 26l8-3" />
     </svg>
   );
 }
@@ -60,7 +79,9 @@ const categoryIcons: CategoryIcon = {
   bearings: <BearingsIcon />,
   "conveyor-belts": <ConveyorIcon />,
   "power-transmission": <TransmissionIcon />,
-  "other-industrial-components": <ComponentsIcon />,
+  "oil-hydraulic-seals": <SealsIcon />,
+  "o-rings": <OringIcon />,
+  "tools-hydraulic-equipment": <ToolsIcon />,
 };
 
 export default function ProductCategories({ heading = true }: { heading?: boolean }) {
@@ -83,7 +104,7 @@ export default function ProductCategories({ heading = true }: { heading?: boolea
           </div>
         )}
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {productCategories.map((category) => (
             <article
               key={category.slug}
@@ -99,7 +120,7 @@ export default function ProductCategories({ heading = true }: { heading?: boolea
                   src={category.image}
                   alt={category.imageAlt}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
                 <span className="absolute inset-0 ring-1 ring-inset ring-ink/5" aria-hidden="true" />
@@ -131,7 +152,7 @@ export default function ProductCategories({ heading = true }: { heading?: boolea
                     href={`/products#${category.slug}`}
                     className="text-link inline-flex items-center gap-1.5 text-sm"
                   >
-                    View details
+                    View {category.name.toLowerCase()}
                     <span aria-hidden="true">→</span>
                   </Link>
                   {whatsappHref(defaultEnquiryMessage(category.name)) ? (

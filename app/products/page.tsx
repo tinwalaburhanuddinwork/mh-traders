@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { buildMetadata, getPageSeo } from "@/lib/seo";
+import { buildMetadata, getPageSeo, productCategoriesJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { business } from "@/lib/business";
 import { productCategories } from "@/lib/products";
 import {
@@ -47,11 +47,25 @@ function CategoryIcon({ slug }: { slug: string }) {
         <circle cx="24" cy="24" r="6" />
       </svg>
     ),
-    "other-industrial-components": (
+    "oil-hydraulic-seals": (
       <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <circle cx="24" cy="24" r="8" />
-        <circle cx="24" cy="24" r="3" fill="currentColor" stroke="none" />
-        <circle cx="24" cy="24" r="15" strokeDasharray="3 4" />
+        <circle cx="24" cy="24" r="13" />
+        <circle cx="24" cy="24" r="6" strokeDasharray="3 4" />
+        <path d="M24 11v0M37 24h2M24 37v0M9 24h2" />
+      </svg>
+    ),
+    "o-rings": (
+      <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <circle cx="24" cy="24" r="17" />
+        <circle cx="24" cy="24" r="11" />
+      </svg>
+    ),
+    "tools-hydraulic-equipment": (
+      <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <circle cx="30" cy="18" r="8" />
+        <circle cx="30" cy="18" r="2.5" />
+        <path d="M6 32v4M6 32V22a3 3 0 0 1 3 0l6 4" />
+        <path d="M6 36l8 4M14 26l8-3" />
       </svg>
     ),
   };
@@ -61,12 +75,23 @@ function CategoryIcon({ slug }: { slug: string }) {
 export default function ProductsPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productCategoriesJsonLd()),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd("/products", "Products")),
+        }}
+      />
       <section className="border-b border-line">
         <div className="container-site py-16 md:py-20">
           <span className="eyebrow">Products</span>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
-            Industrial bearings, conveyor belts &amp; power transmission
-            products
+            Bearings, conveyor belts, seals &amp; power transmission products
           </h1>
           <p className="lead mt-5 max-w-2xl">
             A high-level overview of what {business.name} supplies. These are
@@ -86,12 +111,12 @@ export default function ProductsPage() {
                 className="card scroll-mt-24 overflow-hidden"
               >
                 <div className="flex flex-col gap-0 md:flex-row md:items-stretch">
-                  <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden md:aspect-auto md:w-80">
+                  <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden md:aspect-auto md:w-96">
                     <Image
                       src={category.image}
                       alt={category.imageAlt}
                       fill
-                      sizes="(max-width: 768px) 100vw, 320px"
+                      sizes="(max-width: 768px) 100vw, 384px"
                       className="object-cover"
                     />
                     <span
@@ -111,6 +136,29 @@ export default function ProductsPage() {
                     <p className="mt-3 leading-relaxed text-ink-soft">
                       {category.description}
                     </p>
+                    {category.applications.length > 0 && (
+                      <div className="mt-5">
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-faint">
+                          Common uses
+                        </h3>
+                        <ul className="mt-2 grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
+                          {category.applications.map((application) => (
+                            <li
+                              key={application}
+                              className="flex items-center gap-2 text-sm text-ink-soft"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="text-brand-700"
+                              >
+                                •
+                              </span>
+                              {application}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                     {category.examples.length > 0 && (
                       <div className="mt-5">
                         <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-faint">
@@ -160,6 +208,33 @@ export default function ProductsPage() {
                     </div>
                   </div>
                 </div>
+                {category.gallery.length > 0 && (
+                  <div className="border-t border-line p-7 md:p-10">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-faint">
+                      In stock today
+                    </h3>
+                    <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+                      {category.gallery.map((photo) => (
+                        <figure
+                          key={photo.src}
+                          className="relative aspect-[4/3] overflow-hidden rounded-md border border-line bg-surface"
+                        >
+                          <Image
+                            src={photo.src}
+                            alt={photo.alt}
+                            fill
+                            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                            className="object-cover"
+                          />
+                          <span
+                            className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ink/5"
+                            aria-hidden="true"
+                          />
+                        </figure>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </article>
             ))}
           </div>

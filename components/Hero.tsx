@@ -49,11 +49,11 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="relative hidden lg:block" aria-hidden="true">
+          <div className="relative hidden lg:block">
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-surface">
               <Image
-                src="/images/products/conveyor-line.jpg"
-                alt=""
+                src="/images/products/rubber-conveyor-belt-roll.jpg"
+                alt="Roll of rubber conveyor belting supplied by MH Traders, Kolkata"
                 fill
                 priority
                 sizes="(min-width: 1024px) 40vw, 100vw"
@@ -62,7 +62,7 @@ export default function Hero() {
               <span className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-ink/5" />
             </div>
             <span className="mt-3 block text-right text-[0.7rem] text-ink-faint">
-              Rubber conveyor line — photo: Russell Lee / Bureau of Reclamation (public domain)
+              Genuine product in stock — MH Traders, Kolkata
             </span>
           </div>
         </div>

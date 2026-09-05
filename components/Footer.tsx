@@ -102,9 +102,7 @@ export default function Footer() {
           </p>
           <div className="max-w-md leading-relaxed sm:text-right">
             <p>
-              Product photos: R. Henrik Nilsson, Dirk Berden, Three-quarter-ten
-              &amp; Yuexin_indonesia (CC BY / CC BY-SA), Russell Lee (public
-              domain).
+              Product and premises photos: © {business.name}.
             </p>
             <p className="mt-1">
               Brand logos shown for identification; their trademarks belong to

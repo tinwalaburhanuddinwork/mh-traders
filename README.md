@@ -91,45 +91,25 @@ badges are used where no freely-licensed logo is available.
 
 ### 5. Images / assets
 
-Put new real photos under:
+Genuine business photos (stock, products, premises) are served from `public/images/`:
 
 ```text
 public/images/
-  logo/
-  company/
-  products/
-  factory/
-  location/
+  products/   # product & stock photos (see lib/products.ts galleries)
+  about/      # premises / signboard / pamphlet photos
+  brands/     # brand logo marks
 ```
 
 The site ships with a tasteful inline wordmark and branded SVG placeholder
 icons — use `next/image` for real photos and add descriptive `alt` text.
-A generated `/opengraph-image` (1200×630) is served from `app/opengraph-image.tsx`.
+A generated `/opengraph-image` (1200×630) is served from `app/opengraph-image.tsx`,
+and each page also declares an OG image using a real product/premises photo.
 
-### 6. Images / assets
+Product and premises photos are owned by the business. Brand logo marks are
+free-licensed from Wikimedia Commons (see `public/images/CREDITS.md`) and shown
+for identification only.
 
-Put new real photos under:
-
-```text
-public/images/
-  logo/
-  company/
-  products/
-  factory/
-  location/
-```
-
-The site ships with a tasteful inline wordmark and branded SVG placeholder
-icons — use `next/image` for real photos and add descriptive `alt` text.
-A generated `/opengraph-image` (1200×630) is served from `app/opengraph-image.tsx`.
-
-Current product/hero photos in `public/images/products/` are free-licensed
-**stock placeholders** (CC BY / CC BY-SA / public domain) pulled from
-Wikimedia Commons — see **`public/images/CREDITS.md`** for the required
-attribution, which is also shown in the site footer. Replace them with
-genuine photos before heavy marketing use.
-
-### 7. Contact links / CTAs
+### 6. Contact links / CTAs
 
 Update text and destinations in the relevant components in `components/`
 (`Hero`, `CTA`, `ContactSection`, `Footer`, `MobileActionBar`), or better —
@@ -160,14 +140,18 @@ lib/
   seo.ts              # per-page metadata + JSON-LD
   site.ts             # navigation + footer links
 public/images/...
-public/images/CREDITS.md  # license/attribution for stock photos
+public/images/CREDITS.md  # credits for brand logos (business photos are © MH Traders)
 ```
 
 ## SEO
 
 - Unique title + meta description + canonical + OG/Twitter for every page
-  (`lib/seo.ts`).
-- `LocalBusiness` + `WebSite` JSON-LD (only verified fields are published).
+  (`lib/seo.ts`), each with a real product/premises photo as the share image.
+- `LocalBusiness` + `WebSite` JSON-LD on every page via the layout (only
+  verified fields are published — telephone, email, geo, opening hours,
+  `hasOfferCatalog` of all product categories).
+- `ItemList`/`Product` JSON-LD on `/products` and `FAQPage` JSON-LD on
+  `/contact` (rendered as a visible FAQ section).
 - `/sitemap.xml` — auto-updates from `lib/seo.ts`.
 - `/robots.txt` — allows crawling, references the sitemap.
 - Local SEO: city + category + location keywords used naturally in H1s,

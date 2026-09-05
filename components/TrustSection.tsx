@@ -21,14 +21,20 @@ const highlights = [
 
 export default function TrustSection() {
   return (
-    <section className="border-b border-line bg-surface" aria-label="Company highlights">
-      <div className="container-site grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+    <section
+      className="border-y border-line bg-surface"
+      aria-label="Company highlights"
+    >
+      <div className="container-site container-site--compact grid grid-cols-1 gap-px overflow-hidden bg-line sm:grid-cols-2 lg:grid-cols-4">
         {highlights.map((item) => (
-          <div key={item.value} className="bg-surface px-2 py-8 md:py-10">
-            <p className="font-serif text-2xl font-semibold tracking-tight text-ink md:text-[1.7rem]">
+          <div
+            key={item.value}
+            className="flex flex-col justify-center bg-surface px-5 py-8 sm:px-8 sm:py-9 md:px-10 md:py-10"
+          >
+            <p className="font-serif text-[1.4rem] font-semibold leading-tight tracking-tight text-ink text-balance md:text-[1.75rem]">
               {item.value}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft text-pretty">
               {item.label}
             </p>
           </div>

@@ -1,4 +1,4 @@
-import { buildMetadata, getPageSeo } from "@/lib/seo";
+import { buildMetadata, getPageSeo, faqJsonLd, faqItems, breadcrumbJsonLd } from "@/lib/seo";
 import { business, businessLocationLine } from "@/lib/business";
 import GoogleMap from "@/components/GoogleMap";
 import EnquiryForm from "@/components/EnquiryForm";
@@ -12,6 +12,16 @@ export const metadata = buildMetadata(seo);
 export default function ContactPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd("/contact", "Contact")),
+        }}
+      />
       <section className="border-b border-line">
         <div className="container-site py-16 md:py-20">
           <span className="eyebrow">Contact</span>
@@ -85,6 +95,44 @@ export default function ContactPage() {
       <section className="section border-t border-line pt-12">
         <div className="container-site">
           <GoogleMap />
+        </div>
+      </section>
+
+      <section className="section border-t border-line pt-12">
+        <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <div>
+            <span className="eyebrow">Help</span>
+            <h2 className="mt-3 font-serif text-3xl tracking-tight text-ink">
+              Frequently asked questions
+            </h2>
+            <p className="mt-4 max-w-md leading-relaxed text-ink-soft">
+              Quick answers before you contact us. For anything specific,
+              call, WhatsApp or email and we will help with availability and
+              pricing.
+            </p>
+          </div>
+          <div className="divide-y divide-line">
+            {faqItems.map((faq) => (
+              <details
+                key={faq.question}
+                className="group py-5"
+                open={false}
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink">
+                  {faq.question}
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-brand-700 transition-transform duration-200 group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </>

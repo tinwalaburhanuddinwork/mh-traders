@@ -1,38 +1,69 @@
 import type { Metadata } from "next";
 import { absoluteUrl, business, businessLocationLine } from "./business";
+import { productCategories } from "./products";
 
 /** Single source of truth for page SEO. The sitemap derives from this list. */
 export type PageSeo = {
   href: string;
   title: string;
   description: string;
+  /** Real photo used as the social/OG share image for this page. */
+  ogImage?: {
+    url: string;
+    width: number;
+    height: number;
+    alt: string;
+  };
 };
 
 export const pageSeo: PageSeo[] = [
   {
     href: "/",
-    title:
-      "Industrial Bearings & Conveyor Products Supplier in Kolkata | MH Traders",
+    title: "Bearings, Conveyor Belts & Seals Supplier in Kolkata | MH Traders",
     description:
-      "MH Traders is a Kolkata-based industrial trading firm with 33+ years of experience supplying ball bearings, conveyor belts and power transmission products to businesses.",
+      "MH Traders supplies genuine SKF bearings, conveyor belts, oil & hydraulic seals, O-rings, couplings and hydraulic pullers in Kolkata. Call +91 70036 94023.",
+    ogImage: {
+      url: "/images/products/rubber-conveyor-belt-roll.jpg",
+      width: 1280,
+      height: 960,
+      alt: "Roll of rubber conveyor belting supplied by MH Traders, Kolkata",
+    },
   },
   {
     href: "/about",
-    title: "About MH Traders | Industrial Trading Company in Kolkata since 1993",
+    title: "About MH Traders | Bearings & Industrial Trading since 1993",
     description:
-      "MH Traders has been trading industrial bearings, conveyor belts and related components from Kolkata since 1993, serving engineering, manufacturing and maintenance customers.",
+      "MH Traders has traded bearings, conveyor belts, seals and related components in Kolkata since 1993 — serving crusher, brick plant and rice mill industries.",
+    ogImage: {
+      url: "/images/about/mh-traders-shopfront-signboard-strand-road-kolkata.jpg",
+      width: 1040,
+      height: 780,
+      alt: "M. H. Traders shopfront signboard, Strand Road, Kolkata",
+    },
   },
   {
     href: "/products",
-    title: "Products — Bearings, Conveyor Belts & Power Transmission | MH Traders",
+    title: "Products — Bearings, Belts, Seals & Couplings | MH Traders",
     description:
-      "Overview of the product categories MH Traders supplies: industrial and ball bearings, conveyor belts, power transmission products and related industrial components in Kolkata.",
+      "MH Traders supplies SKF ball bearings, rubber conveyor belts, couplings, oil & hydraulic seals, O-rings and hydraulic pullers in Kolkata. See real stock photos.",
+    ogImage: {
+      url: "/images/products/flexible-shaft-couplings-elastomeric-spiders.jpg",
+      width: 720,
+      height: 721,
+      alt: "Flexible shaft couplings with elastomeric spider inserts",
+    },
   },
   {
     href: "/contact",
-    title: "Contact MH Traders in Kolkata | Call, WhatsApp or Email",
+    title: "Contact MH Traders in Kolkata — Call, WhatsApp or Email",
     description:
-      "Get in touch with MH Traders in Kolkata for bearings, conveyor belts and industrial product requirements. Phone, WhatsApp, email, address, hours and map.",
+      "Contact MH Traders, Kolkata for bearings, belts, seals and industrial products. Phone +91 70036 94023, WhatsApp, email, map and open Mon-Sat 9am-9pm.",
+    ogImage: {
+      url: "/images/about/mh-traders-company-pamphlet.jpg",
+      width: 1600,
+      height: 1200,
+      alt: "M. H. Traders company pamphlet showing SKF and HCH products",
+    },
   },
 ];
 
@@ -44,6 +75,16 @@ export function getPageSeo(href: string): PageSeo {
 const siteName = `${business.name} | ${business.tagline}`;
 
 export function buildMetadata(page: PageSeo): Metadata {
+  const ogImage = page.ogImage
+    ? [
+        {
+          url: absoluteUrl(page.ogImage.url),
+          width: page.ogImage.width,
+          height: page.ogImage.height,
+          alt: page.ogImage.alt,
+        },
+      ]
+    : undefined;
   return {
     title: page.title,
     description: page.description,
@@ -56,11 +97,13 @@ export function buildMetadata(page: PageSeo): Metadata {
       description: page.description,
       siteName,
       locale: "en_IN",
+      ...(ogImage ? { images: ogImage } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: page.title,
       description: page.description,
+      ...(ogImage ? { images: ogImage } : {}),
     },
   };
 }
@@ -193,6 +236,19 @@ export function localBusinessJsonLd() {
       ? { openingHoursSpecification: hours }
       : {}),
     areaServed: businessLocationLine(),
+    // Industrial trader: moderate price band; INR is the operating currency.
+    priceRange: "₹₹",
+    currenciesAccepted: "INR",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Industrial products supplied by MH Traders",
+      itemListElement: productCategories.map((category) => ({
+        "@type": "OfferCatalog",
+        name: category.name,
+        description: category.summary,
+        image: absoluteUrl(category.image),
+      })),
+    },
     ...(telephone
       ? {
           contactPoint: {
@@ -219,3 +275,87 @@ export function webSiteJsonLd() {
     inLanguage: "en-IN",
   };
 }
+
+/** ItemList / Product schema for the products page. */
+export function productCategoriesJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Product categories at MH Traders",
+    description: business.description,
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    numberOfItems: productCategories.length,
+    itemListElement: productCategories.map((category, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Product",
+        name: category.name,
+        description: category.summary,
+        image: absoluteUrl(category.image),
+        brand: { "@type": "Brand", name: business.name },
+      },
+    })),
+  };
+}
+
+/** FAQPage schema for the contact page FAQ. */
+export function faqJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
+/** BreadcrumbList schema: Home > page. */
+export function breadcrumbJsonLd(href: string, name: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: absoluteUrl("/"),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name,
+        item: absoluteUrl(href),
+      },
+    ],
+  };
+}
+
+/** Visible FAQ list (contact page) — keep answers factual. */
+export const faqItems: { question: string; answer: string }[] = [
+  {
+    question: "Do you supply genuine SKF bearings?",
+    answer:
+      "Yes. MH Traders stocks and supplies genuine SKF ball bearings in original boxes, including deep-groove types such as the 6205-2Z and double-row types such as the 4204-2Z.",
+  },
+  {
+    question: "Do you only sell bearings and conveyor belts?",
+    answer:
+      "No. Alongside bearings and conveyor belts we also supply oil seals, hydraulic seals, O-rings, flexible couplings with elastomeric spiders, V-belts and hydraulic puller equipment — plus general-order industrial supplies on request.",
+  },
+  {
+    question: "Where is MH Traders located and when are you open?",
+    answer: `${business.name} operates from Strand Road, Kolkata and is open Monday to Saturday, 9:00 am to 9:00 pm (closed Sundays).`,
+  },
+  {
+    question: "How do I send a product requirement and get a price?",
+    answer:
+      "Call +91 70036 94023, WhatsApp the same number, email info@mhtraders.in or use the enquiry form on this page with the bearing size, belt specification or item you need. We reply with availability and pricing.",
+  },
+];

@@ -49,7 +49,7 @@ export default async function OgImage() {
           }}
         >
           <div style={{ fontSize: 56, fontWeight: 700, lineHeight: 1.15 }}>
-            {`Industrial Bearings & Conveyor Products Supplier`}
+            {`Bearings, Conveyor Belts, Seals & Power Transmission`}
           </div>
           <div
             style={{
@@ -62,7 +62,7 @@ export default async function OgImage() {
           </div>
         </div>
         <div style={{ fontSize: 20, color: "#8a8177" }}>
-          {`bearings · conveyor belts · power transmission`}
+          {`bearings · conveyor belts · seals · O-rings · couplings · tools`}
         </div>
       </div>
     ),
