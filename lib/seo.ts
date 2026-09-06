@@ -21,7 +21,7 @@ export const pageSeo: PageSeo[] = [
     href: "/",
     title: "Bearings, Conveyor Belts & Seals Supplier in Kolkata | MH Traders",
     description:
-      "MH Traders supplies genuine SKF bearings, conveyor belts, oil & hydraulic seals, O-rings, couplings and hydraulic pullers in Kolkata. Call +91 70036 94023.",
+      "MH Traders supplies genuine SKF bearings, conveyor belts, oil & hydraulic seals, O-rings, couplings and hydraulic pullers in Kolkata. Call +91 98304 51242.",
     ogImage: {
       url: "/images/products/rubber-conveyor-belt-roll.jpg",
       width: 1280,
@@ -57,7 +57,7 @@ export const pageSeo: PageSeo[] = [
     href: "/contact",
     title: "Contact MH Traders in Kolkata — Call, WhatsApp or Email",
     description:
-      "Contact MH Traders, Kolkata for bearings, belts, seals and industrial products. Phone +91 70036 94023, WhatsApp, email, map and open Mon-Sat 9am-9pm.",
+      "Contact MH Traders, Kolkata for bearings, belts, seals and industrial products. Phone +91 98304 51242, WhatsApp, email, map and open Mon-Sat 9am-9pm.",
     ogImage: {
       url: "/images/about/mh-traders-company-pamphlet.jpg",
       width: 1600,
@@ -356,6 +356,6 @@ export const faqItems: { question: string; answer: string }[] = [
   {
     question: "How do I send a product requirement and get a price?",
     answer:
-      "Call +91 70036 94023, WhatsApp the same number, email info@mhtraders.in or use the enquiry form on this page with the bearing size, belt specification or item you need. We reply with availability and pricing.",
+      "Call +91 98304 51242, WhatsApp the same number, email info@mhtraders.in or use the enquiry form on this page with the bearing size, belt specification or item you need. We reply with availability and pricing.",
   },
 ];

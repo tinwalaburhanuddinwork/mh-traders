@@ -54,7 +54,7 @@ site-wide and into JSON-LD):
 
 - **Address:** 34, Strand Road, 2nd Floor, Room No. 3, Gupta Mansion,
   Kolkata 700001 (street/postal verified)
-- **Phone / WhatsApp:** +91 70036 94023
+- **Phone / WhatsApp:** +91 98304 51242
 - **Email:** info@mhtraders.in
 - **Hours:** Monday – Saturday, 9:00 am – 9:00 pm (Sunday closed)
 

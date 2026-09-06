@@ -46,14 +46,14 @@ export const business = {
 
   contact: {
     phone: {
-      display: "+91 70036 94023",
-      tel: "+917003694023",
+      display: "+91 98304 51242",
+      tel: "+919830451242",
       verified: true,
     } satisfies PhoneField,
     whatsapp: {
       // Digits only, with country code, used for wa.me links.
-      number: "917003694023",
-      display: "+91 70036 94023",
+      number: "919830451242",
+      display: "+91 98304 51242",
       verified: true,
     } satisfies WhatsAppField,
     email: {
