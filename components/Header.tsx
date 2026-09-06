@@ -29,12 +29,18 @@ export default function Header() {
 
   const closeMenu = () => setOpen(false);
 
+  // Close the menu if the route changes (e.g. browser back / direct nav).
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   return (
-    <header
-      className={`sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur transition-shadow ${
-        scrolled ? "shadow-soft" : ""
-      }`}
-    >
+    <>
+      <header
+        className={`sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur transition-shadow ${
+          scrolled ? "shadow-soft" : ""
+        }`}
+      >
       <div className="flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
         <div className="container-site flex items-center justify-between gap-4">
           <Logo />
@@ -87,12 +93,16 @@ export default function Header() {
           </div>
         </div>
       </div>
+      </header>
 
-      {/* Mobile menu */}
+      {/* Mobile menu — rendered as a sibling of <header>, not inside it, so
+          fixed positioning is always viewport-relative (the header's
+          backdrop-blur can become a containing block for fixed descendants
+          in some engines, which collapses the panel). */}
       {open && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line bg-canvas lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto border-t border-line bg-canvas lg:hidden"
         >
           <nav
             aria-label="Mobile"
@@ -132,6 +142,6 @@ export default function Header() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }
