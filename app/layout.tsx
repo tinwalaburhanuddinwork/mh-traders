@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import MobileActionBar from "@/components/MobileActionBar";
 import AnalyticsScript from "@/components/AnalyticsScript";
 import { rootMetadata, webSiteJsonLd } from "@/lib/seo";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -48,6 +49,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJson) }}
         />
         <AnalyticsScript />
+        <Analytics />
       </body>
     </html>
   );
