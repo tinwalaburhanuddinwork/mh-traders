@@ -39,9 +39,9 @@ export default function DataDeletionPage() {
             </ol>
 
             <p>
-              We aim to respond within [DELETION_RESPONSE_DAYS] days. Limited
+              We aim to respond within 60 days. Limited
               information may be retained for legal, security, dispute-resolution,
-              or backup purposes for up to [BACKUP_RETENTION_PERIOD].
+              or backup purposes for up to 90 days.
             </p>
 
             <p>

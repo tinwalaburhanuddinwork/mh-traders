@@ -31,9 +31,9 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="mt-5 text-sm text-ink-soft">
-            Effective date: [EFFECTIVE_DATE]
+            Effective date: 12 December 2026
             <br />
-            Last updated: [LAST_UPDATED_DATE]
+            Last updated: 12 December 2026
           </p>
         </div>
       </section>
@@ -62,8 +62,8 @@ export default function PrivacyPolicyPage() {
 
           <div className="space-y-10 leading-relaxed text-ink-soft">
             <p>
-              [OPERATOR_LEGAL_NAME] (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;)
-              operates [PUBLIC_DOMAIN] and the school WhatsApp assistant (the
+              M.H. Traders (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;)
+              operates mhtraders.in and the school WhatsApp assistant (the
               &ldquo;Service&rdquo;). This Privacy Policy explains what personal
               information we collect, why we collect it, how we use and share it,
               how long we keep it, and how you can request deletion.
@@ -270,17 +270,17 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   Messages, leave applications, concerns, and callback requests are
-                  retained for [RETENTION_PERIOD].
+                  retained for 2 years.
                 </li>
-                <li>Technical and security logs are retained for [LOG_RETENTION_PERIOD].</li>
+                <li>Technical and security logs are retained for 90 days.</li>
                 <li>
                   After a verified deletion request, we aim to delete or anonymize
-                  applicable records within [DELETION_RESPONSE_DAYS] days, except
+                  applicable records within 60 days, except
                   where we must retain limited information for legal, security,
                   dispute-resolution, or backup purposes.
                 </li>
                 <li>
-                  Backups may retain deleted information for up to [BACKUP_RETENTION_PERIOD].
+                  Backups may retain deleted information for up to 90 days.
                 </li>
               </ul>
             </section>
@@ -368,8 +368,8 @@ export default function PrivacyPolicyPage() {
                 or backup purposes.
               </p>
               <p className="mt-4">
-                We aim to respond within [DELETION_RESPONSE_DAYS] days. Backups may
-                take up to [BACKUP_RETENTION_PERIOD] to expire.
+                We aim to respond within 60 days. Backups may
+                take up to 90 days to expire.
               </p>
               <p className="mt-4">
                 We cannot delete information held independently by Meta/WhatsApp.
@@ -414,11 +414,11 @@ export default function PrivacyPolicyPage() {
               <ul className="mt-3 space-y-2">
                 <li>
                   <span className="font-medium text-ink">Operator:</span>{" "}
-                  [OPERATOR_LEGAL_NAME]
+                  M.H. Traders
                 </li>
                 <li>
                   <span className="font-medium text-ink">Address:</span>{" "}
-                  [REGISTERED_ADDRESS]
+                  34, Strand Road, Room No 3, 2nd Floor, Kolkata 700001
                 </li>
                 <li>
                   <span className="font-medium text-ink">Privacy email:</span>{" "}
@@ -426,7 +426,7 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <span className="font-medium text-ink">Grievance/Privacy Officer:</span>{" "}
-                  [GRIEVANCE_OFFICER_NAME]
+                  Murtaza AbbasBhai Tinwala
                 </li>
                 <li>
                   <span className="font-medium text-ink">Grievance email:</span>{" "}
