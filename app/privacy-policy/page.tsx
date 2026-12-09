@@ -332,7 +332,7 @@ export default function PrivacyPolicyPage() {
                 <li>Nominate another person to exercise your rights where applicable.</li>
               </ul>
               <p className="mt-4">
-                To exercise these rights, contact us at [PRIVACY_EMAIL]. We may
+                To exercise these rights, contact us at inquiry@mhtraders.in. We may
                 need to verify your identity or authority. If your request concerns
                 school records, we may direct you to the school or coordinate with
                 the school.
@@ -348,7 +348,7 @@ export default function PrivacyPolicyPage() {
                 11. How to request deletion of your data
               </h2>
               <p className="mt-4">
-                You can request deletion by emailing [PRIVACY_EMAIL] with the
+                You can request deletion by emailing inquiry@mhtraders.in with the
                 subject &ldquo;Data Deletion Request&rdquo;.
               </p>
               <p className="mt-4">Please include:</p>
@@ -422,7 +422,7 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <span className="font-medium text-ink">Privacy email:</span>{" "}
-                  [PRIVACY_EMAIL]
+                  inquiry@mhtraders.in
                 </li>
                 <li>
                   <span className="font-medium text-ink">Grievance/Privacy Officer:</span>{" "}
@@ -430,7 +430,7 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <span className="font-medium text-ink">Grievance email:</span>{" "}
-                  [GRIEVANCE_EMAIL]
+                  inquiry@mhtraders.in
                 </li>
               </ul>
               <p className="mt-4">

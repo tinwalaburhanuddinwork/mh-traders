@@ -57,7 +57,7 @@ export const business = {
       verified: true,
     } satisfies WhatsAppField,
     email: {
-      value: "info@mhtraders.in",
+      value: "inquiry@mhtraders.in",
       verified: true,
     } satisfies ContactField,
   },

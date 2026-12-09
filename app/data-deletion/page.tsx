@@ -27,7 +27,7 @@ export default function DataDeletionPage() {
             <p>To request deletion of your data:</p>
             <ol className="list-decimal space-y-3 pl-5">
               <li>
-                Email [PRIVACY_EMAIL] with the subject &ldquo;Data Deletion
+                Email inquiry@mhtraders.in with the subject &ldquo;Data Deletion
                 Request&rdquo;.
               </li>
               <li>

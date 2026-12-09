@@ -368,6 +368,6 @@ export const faqItems: { question: string; answer: string }[] = [
   {
     question: "How do I send a product requirement and get a price?",
     answer:
-      "Call +91 98304 51242, WhatsApp the same number, email info@mhtraders.in or use the enquiry form on this page with the bearing size, belt specification or item you need. We reply with availability and pricing.",
+      "Call +91 98304 51242, WhatsApp the same number, email inquiry@mhtraders.in or use the enquiry form on this page with the bearing size, belt specification or item you need. We reply with availability and pricing.",
   },
 ];
