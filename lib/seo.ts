@@ -65,6 +65,18 @@ export const pageSeo: PageSeo[] = [
       alt: "M. H. Traders company pamphlet showing SKF and HCH products",
     },
   },
+  {
+    href: "/privacy-policy",
+    title: "Privacy Policy | MH Traders",
+    description:
+      "Privacy Policy for the Service, including how personal information is collected, used, shared, retained, and how to request deletion.",
+  },
+  {
+    href: "/data-deletion",
+    title: "Data Deletion Instructions | MH Traders",
+    description:
+      "Instructions for requesting deletion of personal information associated with the Service.",
+  },
 ];
 
 export function getPageSeo(href: string): PageSeo {

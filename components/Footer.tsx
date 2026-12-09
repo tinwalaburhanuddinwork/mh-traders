@@ -96,10 +96,26 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-line">
-        <div className="container-site flex flex-col gap-4 py-6 pb-24 text-[0.8125rem] text-ink-faint sm:flex-row sm:items-center sm:justify-between lg:pb-6">
-          <p>
-            © {year} {business.name}. All rights reserved.
-          </p>
+        <div className="container-site flex flex-col gap-4 py-6 pb-24 text-[0.8125rem] text-ink-faint sm:flex-row sm:items-start sm:justify-between lg:pb-6">
+          <div className="space-y-3">
+            <p>
+              © {year} {business.name}. All rights reserved.
+            </p>
+            <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
+              <Link
+                href="/privacy-policy"
+                className="text-ink-soft transition-colors hover:text-ink"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/data-deletion"
+                className="text-ink-soft transition-colors hover:text-ink"
+              >
+                Data Deletion
+              </Link>
+            </nav>
+          </div>
           <div className="max-w-md leading-relaxed sm:text-right">
             <p>
               Product and premises photos: © {business.name}.
