@@ -2,7 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { business } from "@/lib/business";
 
-export function Wordmark({ compact = false }: { compact?: boolean }) {
+export function Wordmark({
+  compact = false,
+  className,
+}: {
+  compact?: boolean;
+  className?: string;
+}) {
   return (
     <span className="inline-flex items-center">
       <Image
@@ -11,7 +17,9 @@ export function Wordmark({ compact = false }: { compact?: boolean }) {
         width={820}
         height={383}
         priority
-        className={compact ? "h-10 w-auto" : "h-14 w-auto md:h-16"}
+        className={
+          className ?? (compact ? "h-10 w-auto" : "h-14 w-auto md:h-16")
+        }
       />
     </span>
   );

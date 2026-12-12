@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { absoluteUrl } from "@/lib/business";
 
@@ -22,6 +23,14 @@ export default function NotFound() {
   return (
     <section className="section">
       <div className="container-site max-w-2xl text-center">
+        <Image
+          src="/images/logo/mh-traders-emblem.png"
+          alt=""
+          aria-hidden="true"
+          width={207}
+          height={201}
+          className="mx-auto mb-6 h-16 w-auto"
+        />
         <span className="eyebrow">404</span>
         <h1 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
           Page not found

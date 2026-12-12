@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {/* Company */}
           <div>
-            <Wordmark />
+            <Wordmark className="h-24 w-auto md:h-28" />
             <p className="lead mt-5 text-sm leading-relaxed">
               {business.description}
             </p>

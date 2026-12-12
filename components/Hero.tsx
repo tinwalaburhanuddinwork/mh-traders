@@ -15,6 +15,14 @@ export default function Hero() {
       <div className="container-site py-16 md:py-24 lg:py-28">
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="max-w-3xl">
+            <Image
+              src="/images/logo/mh-traders-emblem.png"
+              alt=""
+              aria-hidden="true"
+              width={207}
+              height={201}
+              className="mb-5 h-14 w-auto lg:hidden"
+            />
             <span className="eyebrow">{business.name}</span>
             <h1 className="mt-4 font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
               Industrial Bearings &amp; Conveyor Products Supplier in {business.address.city}

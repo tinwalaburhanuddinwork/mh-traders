@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { PhoneIcon, WhatsAppIcon } from "./icons";
 import {
   business,
@@ -22,6 +23,14 @@ export default function CTA({
     <section className="section border-t border-line bg-ink text-canvas">
       <div className="container-site grid gap-8 lg:grid-cols-[1.2fr_auto] lg:items-center">
         <div>
+          <Image
+            src="/images/logo/mh-traders-emblem.png"
+            alt=""
+            aria-hidden="true"
+            width={207}
+            height={201}
+            className="mb-5 h-12 w-auto brightness-0 invert opacity-80"
+          />
           <h2 className="font-serif text-2xl leading-snug tracking-tight sm:text-3xl">
             {title}
           </h2>
