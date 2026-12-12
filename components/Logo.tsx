@@ -8,10 +8,10 @@ export function Wordmark({ compact = false }: { compact?: boolean }) {
       <Image
         src="/images/logo/mh-traders-logo.png"
         alt={`${business.name} — ${business.tagline}`}
-        width={1024}
-        height={1024}
+        width={820}
+        height={383}
         priority
-        className={compact ? "h-10 w-auto" : "h-12 w-auto md:h-14"}
+        className={compact ? "h-10 w-auto" : "h-14 w-auto md:h-16"}
       />
     </span>
   );
