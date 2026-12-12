@@ -239,7 +239,7 @@ export function localBusinessJsonLd() {
     url: absoluteUrl("/"),
     foundingDate: String(business.foundingYear),
     image: [absoluteUrl("/opengraph-image")],
-    logo: absoluteUrl("/icon.svg"),
+    logo: absoluteUrl("/images/logo/mh-traders-logo.png"),
     address,
     ...(telephone ? { telephone } : {}),
     ...(email ? { email } : {}),

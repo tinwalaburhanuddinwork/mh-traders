@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { business, businessLocationLine } from "@/lib/business";
 
 export const alt = `${business.name} — ${business.tagline}`;
@@ -6,6 +8,11 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OgImage() {
+  const logoData = await readFile(
+    join(process.cwd(), "public/images/logo/mh-traders-logo.png"),
+  );
+  const logoSrc = `data:image/png;base64,${logoData.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -22,24 +29,8 @@ export default async function OgImage() {
           color: "#1b1815",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              width: 64,
-              height: 64,
-              borderRadius: 12,
-              background: "#17140f",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#c6984c",
-              fontSize: 28,
-              fontWeight: 700,
-            }}
-          >
-            MH
-          </div>
-          <div style={{ fontSize: 28, fontWeight: 600 }}>{business.name}</div>
+        <div style={{ display: "flex", alignItems: "center" }}>
+          <img src={logoSrc} width={220} height={220} alt="" />
         </div>
         <div
           style={{
@@ -66,6 +57,6 @@ export default async function OgImage() {
         </div>
       </div>
     ),
-    size
+    size,
   );
 }
